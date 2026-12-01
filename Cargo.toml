@@ -1,6 +1,22 @@
+[workspace]
+members = [".", "bench"]
+resolver = "3"
+
 [package]
 name = "subop-df"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+datafusion = "55.3.0"
+tokio = { version = "1.54.1", features = ["full"] }
+tpchgen = "4.0.0"
+tpchgen-arrow = { version = "4.0.0", default-features = false, features = ["arrow_59"] }
+
+# Optimized build with symbols, used for benchmarking/profiling.
+# Output goes to target/profiling/.
+[profile.profiling]
+inherits = "release"
+debug = 1
+lto = "thin"
+codegen-units = 1
