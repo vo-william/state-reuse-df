@@ -11,7 +11,7 @@ Traditionally, to execute queries as fast as possible, engines are tuned to how 
 
 The CPU is still the primary hardware platform for many engines. However, advancements in alternative hardware environments have led to a growing interest in enabling queries to run on other platforms such as GPUs, DPUs and FPGAs, and using fast interconnects such as RDMA, CXL and NVLink.
 
-The problem is that the physical layer is where all of that hardware-specific tuning lives. A physical operator like a hash join hard-codes decisions about partitioning, data structure layout, where state lives and how work is parallelized. Supporting a new hardware target therefore usually means reimplementing each operator for that target
+Supporting a new hardware target usually means reimplementing each operator for that target, leading to various sub-systems that are difficult to maintain. 
 
 ## References
 - [Declarative Sub-Operators for Universal Data Processing](https://www.vldb.org/pvldb/vol16/p3461-jungmair.pdf)
