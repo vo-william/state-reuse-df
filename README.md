@@ -1,17 +1,12 @@
-# Declarative sub-operators for [Apache Datafusion](https://datafusion.apache.org/) 
-An experiment in decomposing physical operators in Apache DataFusion into smaller, declarative sub-operators, and measuring what that costs and buys in a vectorized engine.
+# Cross-Operator Execution State Reuse in [Apache Datafusion](https://datafusion.apache.org/) 
+An experimental investigation into the propagation and reuse of intermediate execution state across physical operator boundaries in vectorized query engines.
 
 ## Motivation
-Modern query engines keep logical plans separate from physical plans in order to create a layer of abstraction between computational semantics and execution mechanics. There are multiple advantages that this abstraction provides: 
-* (1) Requested data can be validated before execution
-* (2) Logical plans can be optimized to run more efficiently
-* (3) A logical plan node can be mapped to one or more operators depending on the query and execution environment
+Physical operators may discard internal execution information that downstream operators could otherwise reuse, resulting in redundant computation, data movement, and state construction.
 
-Traditionally, to execute queries as fast as possible, engines are tuned to how CPUs and their memory behave. Leveraging more cores, and squeezing more performance out of each one have been central drivers in the evolution of modern query execution architectures.
+This project investigates whether propagating row identities, hash values, lookup results, and shared state references can reduce these costs while preserving the existing vectorized execution architecture of Apache DataFusion.
 
-The CPU is still the primary hardware platform for many engines. However, advancements in alternative hardware environments have led to a growing interest in enabling queries to run on other platforms such as GPUs, DPUs and FPGAs, and using fast interconnects such as RDMA, CXL and NVLink.
-
-Supporting a new hardware target usually means reimplementing each operator for that target, leading to various sub-systems that are difficult to maintain. 
+The primary objective is to characterize the performance trade-offs between state propagation and recomputation, and identify the conditions under which cross-operator state reuse is beneficial. The idea is inspired by declarative sub-operators from Jungmair & Giceva (see references).
 
 ## References
 - [Declarative Sub-Operators for Universal Data Processing](https://www.vldb.org/pvldb/vol16/p3461-jungmair.pdf)
