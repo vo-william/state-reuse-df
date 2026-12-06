@@ -11,4 +11,5 @@ The primary objective is to characterize the performance trade-offs between stat
 ## References
 - [Declarative Sub-Operators for Universal Data Processing](https://www.vldb.org/pvldb/vol16/p3461-jungmair.pdf)
 - [Future-Proof Data Systems](https://www.vldb.org/pvldb/vol19/p4965-giceva.pdf)
+- [A Practical Dive into Late Materialization into arrow-rs Parquet Reads](https://arrow.apache.org/blog/2025/12/11/parquet-late-materialization-deep-dive/)
 
